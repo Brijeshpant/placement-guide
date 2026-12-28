@@ -1,0 +1,21 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - run: python code/dsa_solutions.py
+      - run: java code/DsaSolutions.java
+      - run: python tools/check.py
+      - run: pip install -r ai/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python tools/check_samples.py --strict

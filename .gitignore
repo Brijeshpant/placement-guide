@@ -1,0 +1,10 @@
+# Your private profile, resume and trackers
+my/
+
+.DS_Store
+__pycache__/
+*.class
+practice.db
+
+# Built by tools/build_site.py
+placement-guide.html

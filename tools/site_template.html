@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement preparation guide</title>
+<meta name="claude:search" content="A study guide and handbook for a first job in software or AI in India. It has a menu, search and progress marks, with pages on data structures and algorithms, Java 25, Python, computer science, AI and machine learning with 100 questions, projects, resumes, internships and interviews. Stone and black with brick red accents, set out like a reference manual or documentation site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#f1ede7);--soft:light-dark(#5a544d,#b3aaa0);--line:light-dark(#cbc5bd,#3d3833);--brick:light-dark(#b8301a,#ff8066);--code:light-dark(#f4f2ee,#191613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brick);text-underline-offset:3px}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;background:#141210;color:#f1ede7;padding:8px 16px;min-height:60px}
+header a{color:inherit;text-decoration:none;font-weight:700;white-space:nowrap}
+#menu-button{display:none;min-height:44px;padding:0 14px;border:1px solid #6b635a;border-radius:6px;background:none}
+#find{margin-left:auto;width:min(340px,50vw);height:44px;padding:0 14px;border:1px solid #6b635a;border-radius:6px;background:#2a2622;font-size:16px}
+#find::placeholder{color:#b3aaa0}
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1440px;margin:auto}
+nav{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;padding:14px 8px 40px 16px;border-right:1px solid var(--line)}
+nav details{border-bottom:1px solid var(--line)}
+nav summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;cursor:pointer;font-weight:700;list-style:none}
+nav summary::-webkit-details-marker{display:none}
+nav summary small{font-size:13px;font-weight:400;color:var(--soft)}
+nav details a{display:block;padding:8px 10px 8px 24px;border-radius:5px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35;position:relative}
+nav details a:hover{background:var(--panel)}
+nav details a.here{background:var(--ink);color:var(--bg)}
+nav details a.done::before{content:"✓";position:absolute;left:7px;color:var(--brick);font-weight:700}
+nav details a.here.done::before{color:inherit}
+nav details:last-child{border:0}
+@media(max-width:900px){.shell{display:block}#menu-button{display:block}nav{display:none;position:fixed;inset:60px 0 0;z-index:4;height:auto;background:var(--bg);border:0;padding-inline:16px}nav.open{display:block}nav details a{padding-block:12px}}
+@media(max-width:520px){header>a{font-size:14px;white-space:normal;line-height:1.15}#find{width:44vw}}
+</style>
+<header>
+  <button id="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a href="#home">Placement guide</a>
+  <input id="find" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+</header>
+<div class="shell">
+<nav id="menu" aria-label="Guide pages"></nav>
+<main>
+<style>
+main{padding:clamp(16px,3vw,40px)}
+#home{max-width:1040px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+#home>p{max-width:62ch;margin:0 0 26px;font-size:18px}
+#home h2{font-size:22px;margin:36px 0 10px}
+.track{display:grid;grid-template-columns:5.4fr 8fr 4fr 4fr 4fr 6fr 8fr;gap:3px}
+.track a{display:flex;flex-direction:column;justify-content:space-between;min-height:150px;padding:12px;background:var(--ink);color:var(--bg);text-decoration:none;line-height:1.2}
+.track a:hover{background:var(--brick)}
+.track b{font-size:15px}.track span{font-size:13px}
+.track a:nth-child(4){background:var(--line);color:var(--ink)}
+.track a:last-child{background:light-dark(#b8301a,#c8371e);color:#fff}
+.ways{display:grid;border-top:3px solid var(--ink)}
+.ways a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 24px;gap:16px;align-items:center;min-height:54px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.ways a:hover{background:var(--panel)}.ways b{font-weight:500}.ways span{color:var(--brick);font-weight:700}
+.ways i{font-style:normal;color:var(--brick)}
+@media(max-width:760px){.track{grid-template-columns:1fr}.track a{min-height:0;flex-direction:row;gap:12px;align-items:center;padding:13px 12px}.track span{text-align:right}.ways a{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 16px;gap:10px}}
+</style>
+<section id="home">
+  <h1>Your first job in software or AI, one week at a time</h1>
+  <p>A practical guide for students and recent graduates in India. Choose where you are now, or follow the nine-month plan from left to right.</p>
+  <div class="track" aria-label="Nine-month plan">
+    <a href="#dsa-01-complexity"><b>Foundation</b><span>Weeks 1-4</span></a>
+    <a href="#dsa-07-binary-search"><b>Core DSA and an ML project</b><span>Weeks 5-12</span></a>
+    <a href="#ai-02-core-machine-learning"><b>AI depth</b><span>13-16</span></a>
+    <a href="#01-roadmap" data-to="nine-month-plan"><b>Exams</b><span>17-20</span></a>
+    <a href="#06-projects"><b>Build</b><span>21-24</span></a>
+    <a href="#12-aptitude-communication"><b>Interview practice</b><span>Weeks 25-30</span></a>
+    <a href="#11-off-campus"><b>Hiring season</b><span>Weeks 31-39</span></a>
+  </div>
+  <h2>Where are you now?</h2>
+  <div class="ways">
+    <a href="#01-roadmap"><b>I have six months or more</b><span>Nine-month roadmap</span><i>→</i></a>
+    <a href="#01-roadmap" data-to="12-week-version"><b>I'm in final year, or already graduated</b><span>12-week version</span><i>→</i></a>
+    <a href="#python-01-first-steps"><b>I'm new to programming</b><span>Python, page 1</span><i>→</i></a>
+    <a href="#java-index"><b>I need Java</b><span>Java 25 in depth</span><i>→</i></a>
+    <a href="#dsa-index"><b>I fail coding tests</b><span>DSA plan and pattern finder</span><i>→</i></a>
+    <a href="#ai-09-100-questions"><b>I have an AI interview soon</b><span>100 AI questions</span><i>→</i></a>
+    <a href="#07-resume"><b>I apply but get no replies</b><span>Resume templates and checklist</span><i>→</i></a>
+    <a href="#10-on-campus"><b>A company visits soon</b><span>Two-week campus plan</span><i>→</i></a>
+  </div>
+  <p class="credit">Made by <a href="https://www.youtube.com/@CodewithB">CodewithB</a>. Free to reuse with credit. <a href="#license-content">Licence</a></p>
+</section>
+<style>
+#home .credit{margin:28px 0 0;font-size:15px;color:var(--soft)}
+#results{max-width:820px}#results a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+#results b{color:var(--brick)}#results small{display:block;font-size:14px;color:var(--soft)}
+#reader{display:grid;grid-template-columns:minmax(0,820px) 200px;gap:36px;align-items:start}
+.sheet{background:var(--panel);padding:clamp(18px,3.5vw,44px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:14px;color:var(--soft)}
+#mark{min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:6px;background:none;cursor:pointer}
+#mark[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+article h1{font-size:clamp(28px,4vw,40px)}article h2{font-size:25px;line-height:1.2;margin:42px 0 10px;padding-top:14px;border-top:2px solid var(--ink)}
+article h3{font-size:18.5px;line-height:1.3;margin:28px 0 6px}
+article p,article li{max-width:70ch}article li{margin:4px 0}article ul:has(input){list-style:none;padding-left:0}
+article input[type=checkbox]{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:#b8301a}
+article svg{display:block;width:100%;height:auto;margin:16px 0}
+.scroll{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);min-width:96px}th{border-bottom:2px solid var(--ink)}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;overflow-x:auto;background:var(--code);padding:16px;margin:12px 0;border-radius:4px}pre code{padding:0;background:none;font-size:14px;overflow-wrap:normal}
+.box{position:relative}.box button{position:absolute;top:6px;right:6px;min-height:34px;padding:0 10px;font-size:13px;border:1px solid var(--line);border-radius:5px;background:var(--panel);cursor:pointer}
+blockquote{margin:14px 0;padding:12px 18px;background:var(--code)}blockquote p{margin:8px 0}
+article details{margin:10px 0;border:1px solid var(--line);border-radius:5px;padding:0 14px}article details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--brick)}article details summary::before{content:"+";width:20px}article details[open]>summary::before{content:"−"}
+.kw,.cf,.im{color:light-dark(#a3280f,#ff9a83)}.st,.ch,.ss,.vs,.sc{color:light-dark(#1f6b4c,#8fd3ae)}.co{color:light-dark(#6f675f,#a1978c)}.dv,.fl,.bn{color:light-dark(#8a5300,#f0bd6b)}.dt{color:light-dark(#22548f,#9cc3f5)}
+aside{position:sticky;top:84px;font-size:14px;max-height:calc(100vh - 110px);overflow:auto}aside b{display:block;margin-bottom:6px}
+aside button{display:block;width:100%;padding:6px 0;border:0;background:none;text-align:left;color:var(--soft);cursor:pointer;line-height:1.35}aside button:hover{color:var(--brick)}
+.turn{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px}.turn a{background:var(--ink);color:var(--bg);padding:16px 20px;min-height:70px;text-decoration:none;font-weight:700;line-height:1.3}.turn a:hover{background:var(--brick)}.turn small{display:block;font-weight:400;font-size:13px}.turn a:last-child{text-align:right}.turn a:only-child{grid-column:1/-1}
+@media(max-width:1180px){#reader{display:block}aside{display:none}.sheet{max-width:820px}.turn{max-width:820px}}
+@media(max-width:900px){main{padding:0}#home,#results{padding:24px 16px 40px}}
+</style>
+<section id="results" hidden aria-live="polite"></section>
+<section id="reader" hidden>
+  <div>
+    <div class="sheet">
+      <div class="top"><span id="where"></span><button id="mark" aria-pressed="false">Mark as done</button></div>
+      <div id="pages">
+<!--PAGES-->
+      </div>
+    </div>
+    <div class="turn" id="turn"></div>
+  </div>
+  <aside id="contents" aria-label="On this page"></aside>
+</section>
+</main>
+</div>
+<script>
+{
+const MENU = /*MENU*/;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const flat = MENU.flatMap(([section, items]) => items.map(([id, title]) => ({id, title, section})));
+const KEY = 'placement-guide-v1';
+let saved = {done: [], ticks: {}};
+try { saved = {...saved, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} };
+let current = 'home', wanted = '';
+
+const drawMenu = keep => {
+  const open = new Set(!keep ? [] : [...document.querySelectorAll('#menu details[open]')].map(d => d.dataset.s));
+  const mine = flat.find(p => p.id === current)?.section;
+  $('menu').innerHTML = MENU.map(([name, items]) => {
+    const done = items.filter(([id]) => saved.done.includes(id)).length;
+    return `<details data-s="${esc(name)}" ${name === mine || open.has(name) ? 'open' : ''}><summary>${esc(name)}<small>${done} of ${items.length}</small></summary>` +
+      items.map(([id, title]) => `<a href="#${id}" class="${id === current ? 'here ' : ''}${saved.done.includes(id) ? 'done' : ''}" ${id === current ? 'aria-current="page"' : ''}>${esc(title)}</a>`).join('') + '</details>';
+  }).join('');
+};
+const closeMenu = () => { $('menu').classList.remove('open'); $('menu-button').setAttribute('aria-expanded', 'false'); };
+const drawMark = () => {
+  const on = saved.done.includes(current);
+  $('mark').setAttribute('aria-pressed', on);
+  $('mark').textContent = on ? 'Done ✓' : 'Mark as done';
+};
+const jump = (page, id) => [...page.querySelectorAll('[data-id]')].find(h => h.dataset.id === id)?.scrollIntoView();
+
+const show = () => {
+  const id = decodeURIComponent(location.hash.slice(1)), i = flat.findIndex(p => p.id === id);
+  current = i < 0 ? 'home' : id;
+  $('find').value = ''; $('results').hidden = true; closeMenu();
+  $('home').hidden = i >= 0; $('reader').hidden = i < 0;
+  for (const a of document.querySelectorAll('#pages article')) a.hidden = a.id !== 'p-' + id;
+  drawMenu();
+  document.title = i < 0 ? 'Placement preparation guide' : flat[i].title + ' | Placement guide';
+  scrollTo(0, 0);
+  if (i < 0) return;
+  const page = $('p-' + id), prev = flat[i - 1], next = flat[i + 1];
+  $('where').textContent = flat[i].section;
+  drawMark();
+  $('turn').innerHTML = (prev ? `<a href="#${prev.id}"><small>Previous</small>${esc(prev.title)}</a>` : '') + (next ? `<a href="#${next.id}"><small>Next</small>${esc(next.title)}</a>` : '');
+  const heads = [...page.querySelectorAll('h2')];
+  $('contents').innerHTML = heads.length ? '<b>On this page</b>' + heads.map((h, n) => `<button data-n="${n}">${esc(h.textContent)}</button>`).join('') : '';
+  const here = document.querySelector('#menu .here');
+  if (here && innerWidth > 900) $('menu').scrollTop = Math.max(0, here.offsetTop - 200);
+  if (wanted) { jump(page, wanted); wanted = ''; }
+};
+
+let index;
+const search = () => {
+  const words = $('find').value.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) { show(); return; }
+  index ||= flat.map(p => ({...p, text: $('p-' + p.id).textContent.replace(/\s+/g, ' ')}));
+  const hits = index.map(p => {
+    const title = p.title.toLowerCase(), body = p.text.toLowerCase();
+    if (!words.every(w => title.includes(w) || body.includes(w))) return null;
+    const score = words.reduce((n, w) => n + (title.includes(w) ? 100 : 0) + Math.min(30, body.split(w).length), 0);
+    const at = Math.max(0, body.indexOf(words[0]) - 50);
+    return {...p, score, bit: p.text.slice(at, at + 150)};
+  }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 20);
+  $('home').hidden = $('reader').hidden = true; $('results').hidden = false; closeMenu(); scrollTo(0, 0);
+  $('results').innerHTML = `<h1>${hits.length ? 'Search results' : 'Nothing found'}</h1>` + (hits.length ? hits.map(h => `<a href="#${h.id}"><b>${esc(h.title)}</b> in ${esc(h.section)}<small>…${esc(h.bit)}…</small></a>`).join('') : '<p>Try one shorter word, such as “heap” or “resume”.</p>');
+};
+
+for (const pre of document.querySelectorAll('article pre')) {
+  const box = pre.closest('.sourceCode:not(pre)') || pre;
+  if (!pre.classList.contains('sourceCode')) continue;
+  const wrap = document.createElement('div'), button = document.createElement('button');
+  wrap.className = 'box'; button.textContent = 'Copy';
+  button.onclick = async () => { try { await navigator.clipboard.writeText(pre.textContent); button.textContent = 'Copied'; } catch { button.textContent = 'Select and copy'; } setTimeout(() => button.textContent = 'Copy', 1500); };
+  box.replaceWith(wrap); wrap.append(box, button);
+}
+for (const page of document.querySelectorAll('#pages article'))
+  page.querySelectorAll('input[type=checkbox]').forEach((box, n) => {
+    const key = page.id + ':' + n;
+    box.disabled = false; box.checked = !!saved.ticks[key];
+    box.onchange = () => { if (box.checked) saved.ticks[key] = 1; else delete saved.ticks[key]; store(); };
+  });
+
+$('menu-button').onclick = () => $('menu-button').setAttribute('aria-expanded', $('menu').classList.toggle('open'));
+$('mark').onclick = () => { saved.done = saved.done.includes(current) ? saved.done.filter(x => x !== current) : [...saved.done, current]; store(); drawMark(); drawMenu(true); };
+$('contents').onclick = e => { if (e.target.dataset.n) $('p-' + current).querySelectorAll('h2')[e.target.dataset.n].scrollIntoView(); };
+$('find').oninput = search;
+document.onclick = e => {
+  const a = e.target.closest?.('a[href^="#"]');
+  if (!a) return;
+  wanted = a.dataset.to || '';
+  if (a.getAttribute('href') === '#' + current) { e.preventDefault(); show(); }
+};
+document.onkeydown = e => {
+  if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('find').focus(); }
+  if (e.key === 'Escape') { if ($('find').value) { $('find').value = ''; show(); } closeMenu(); }
+};
+addEventListener('hashchange', show);
+show();
+}
+</script>
+</body>
+</html>
